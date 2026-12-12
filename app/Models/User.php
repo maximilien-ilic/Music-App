@@ -73,4 +73,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Playlist::class);
     }
+
+    public function apiKey(): HasMany
+    {
+        return $this->hasMany(ApiKey::class);
+    }
 }
