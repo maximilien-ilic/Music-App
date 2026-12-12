@@ -16,7 +16,7 @@ return new class extends Migration
             $table->uuid()->unique();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('name');
-            $table->integer('key')->unique();
+            $table->string('key')->unique();
             $table->timestamps();
         });
     }
