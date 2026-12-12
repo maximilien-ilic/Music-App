@@ -1,10 +1,10 @@
 <?php
 
+use App\Http\Controllers\ApiKeyController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PlaylistController;
 use App\Http\Controllers\TrackController;
 use App\Http\Middleware\IsAdmin;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -17,6 +17,7 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     })->name('dashboard');
 
     Route::resource('playlists', PlaylistController::class);
+    Route::resource('api-keys', ApiKeyController::class)->only(['index', 'store', 'update', 'destroy']);
 
     Route::middleware(IsAdmin::class)->group(function () {
         Route::prefix('tracks')->name('tracks.')->group(function () {
@@ -28,4 +29,3 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         });
     });
 });
-
