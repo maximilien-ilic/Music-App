@@ -23,6 +23,12 @@
                             :class="[route().current().includes('playlists.') ? 'text-white' : 'text-gray-500']"
                         >Mes playlists</Link>
                     </div>
+                    <Link
+                        v-if="$page.props.auth.user"
+                            :href="route('api-keys.index')"
+                            class="rounded-md px-3 py-2 text-sm font-medium"
+                            :class="[route().current().includes('api-keys.') ? 'text-white' : 'text-gray-500']"
+                        >Clés API</Link>
                     </div>
                 </div>
                 <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">

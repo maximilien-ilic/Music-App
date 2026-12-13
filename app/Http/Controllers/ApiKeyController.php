@@ -35,7 +35,7 @@ class ApiKeyController extends Controller
         $secret_key_hashed = hash('sha256', $secret_key);
 
         ApiKey::create([
-            'uuid' => 'key-'.Str::uuid(),
+            'uuid' => Str::uuid(),
             'user_id' => $request->user()->id,
             'key' => $secret_key_hashed,
             'name' => $request->name,
