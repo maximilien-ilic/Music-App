@@ -34,7 +34,7 @@ class ApiKeyController extends Controller
         $secret_key = Str::random(50);
         $secret_key_hashed = hash('sha256', $secret_key);
 
-        $apiKey = ApiKey::create([
+        ApiKey::create([
             'uuid' => 'key-'.Str::uuid(),
             'user_id' => $request->user()->id,
             'key' => $secret_key_hashed,
@@ -49,14 +49,32 @@ class ApiKeyController extends Controller
      */
     public function update(Request $request, ApiKey $apiKey)
     {
-        //
+        if ($apiKey->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+        ]);
+
+        $apiKey->name = $request->name;
+        $apiKey->save();
+
+        return redirect()->route('api-keys.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ApiKey $apiKey)
+    public function destroy(ApiKey $apiKey, Request $request)
     {
-        //
+        if ($apiKey->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $apiKey->delete();
+
+        return redirect()->route('api-keys.index');
+
     }
 }
